@@ -12,6 +12,7 @@ export class SearchEngine implements ISearchEngine {
   constructor(private readonly browserManager: IBrowserManager) {}
 
   async performSearch(query: string): Promise<string> {
+    const releaseLock = await this.browserManager.acquireLock();
     // Set a global timeout for the entire operation with buffer for MCP
     const operationTimeout = setTimeout(() => {
       logError("Global operation timeout reached, initiating recovery...");
@@ -94,6 +95,7 @@ export class SearchEngine implements ISearchEngine {
       // For any other errors, return a user-friendly message
       return `The search operation could not be completed. Error: ${error instanceof Error ? error.message : 'Unknown error'}. Please try again later with a more specific query.`;
     } finally {
+      releaseLock();
       clearTimeout(operationTimeout);
     }
   }

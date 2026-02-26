@@ -134,6 +134,7 @@ export interface IBrowserManager {
   getBrowser(): Browser | null;
   resetIdleTimeout(): void;
   getPuppeteerContext(): PuppeteerContext;
+  acquireLock(): Promise<() => void>;
 }
 
 // ─── CONTENT EXTRACTION TYPES ─────────────────────────────────────────

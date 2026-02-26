@@ -155,16 +155,21 @@ export class PerplexityServer {
 
   private async handleExtractUrlContent(args: Record<string, unknown>): Promise<string> {
     const typedArgs = args as { url: string; depth?: number };
+    const releaseLock = await this.browserManager.acquireLock();
 
-    // Ensure browser is initialized
-    if (!this.browserManager.isReady()) {
-      await this.browserManager.initialize();
+    try {
+      // Ensure browser is initialized
+      if (!this.browserManager.isReady()) {
+        await this.browserManager.initialize();
+      }
+
+      // Create PuppeteerContext from BrowserManager
+      const ctx = this.createPuppeteerContext();
+
+      return await extractUrlContent(typedArgs, ctx);
+    } finally {
+      releaseLock();
     }
-
-    // Create PuppeteerContext from BrowserManager
-    const ctx = this.createPuppeteerContext();
-
-    return await extractUrlContent(typedArgs, ctx);
   }
 
   private createPuppeteerContext() {

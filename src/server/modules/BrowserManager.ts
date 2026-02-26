@@ -23,6 +23,7 @@ export class BrowserManager implements IBrowserManager {
   public idleTimeout: NodeJS.Timeout | null = null;
   public operationCount = 0;
   public readonly IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+  private _lockQueue: Promise<void> = Promise.resolve();
 
   public getPuppeteerContext(): PuppeteerContext {
     return {
@@ -180,5 +181,15 @@ export class BrowserManager implements IBrowserManager {
   resetIdleTimeout(): void {
     const ctx = this.getPuppeteerContext();
     resetIdleTimeout(ctx);
+  }
+
+  acquireLock(): Promise<() => void> {
+    let releaseLock!: () => void;
+    const next = new Promise<void>((resolve) => {
+      releaseLock = resolve;
+    });
+    const prev = this._lockQueue;
+    this._lockQueue = prev.then(() => next);
+    return prev.then(() => releaseLock);
   }
 }

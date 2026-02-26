@@ -9,6 +9,7 @@ vi.mock("../../server/modules/BrowserManager.js", () => {
       initialize: vi.fn().mockResolvedValue(undefined),
       isReady: vi.fn().mockReturnValue(true),
       cleanup: vi.fn().mockResolvedValue(undefined),
+      acquireLock: vi.fn().mockResolvedValue(() => {}),
       getPuppeteerContext: vi.fn().mockReturnValue({
         browser: null,
         page: null,
@@ -83,6 +84,7 @@ describe("MCP Server Integration", () => {
         getBrowser: vi.fn().mockReturnValue(null),
         resetIdleTimeout: vi.fn(),
         getPuppeteerContext: vi.fn().mockReturnValue({}),
+        acquireLock: vi.fn().mockResolvedValue(() => {}),
       };
 
       const mockSearchEngine: ISearchEngine = {

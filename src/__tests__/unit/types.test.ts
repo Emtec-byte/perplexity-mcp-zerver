@@ -76,6 +76,7 @@ describe("Type Definitions", () => {
         getBrowser: () => null,
         resetIdleTimeout: () => {},
         getPuppeteerContext: () => ({}) as PuppeteerContext,
+        acquireLock: async () => () => {},
       };
 
       expect(manager).toBeDefined();

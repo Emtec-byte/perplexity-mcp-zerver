@@ -244,6 +244,7 @@ describe("Browser and Search Modules", () => {
   describe("SearchEngine", () => {
     it("should execute search successfully", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -277,6 +278,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle search errors", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -302,6 +304,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle successful search with answer extraction", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -327,6 +330,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle timeout during search", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -352,6 +356,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle navigation error during search", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -377,6 +382,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle frame detachment during search", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -402,6 +408,7 @@ describe("Browser and Search Modules", () => {
 
     it("should execute search with retry mechanism", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -430,6 +437,7 @@ describe("Browser and Search Modules", () => {
 
     it("should validate search input", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
@@ -455,6 +463,7 @@ describe("Browser and Search Modules", () => {
 
     it("should handle search input detection failure", async () => {
       const mockBrowserManager = {
+        acquireLock: vi.fn().mockResolvedValue(vi.fn()),
         initialize: vi.fn(),
         isReady: vi.fn().mockReturnValue(true),
         resetIdleTimeout: vi.fn(),
